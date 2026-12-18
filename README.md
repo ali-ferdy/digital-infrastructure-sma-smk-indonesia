@@ -4,6 +4,8 @@ A descriptive analysis of **internet access and computer availability for learni
 
 The project examines the distribution of basic digital infrastructure across 38 provinces, comparing education levels (SMA and SMK) and school ownership (public and private).
 
+Read the full [Executive Summary Report (PDF)](report/executive-summary.pdf).
+
 ## Project Overview
 
 Digital infrastructure plays an important role in supporting technology-assisted learning. However, access to the internet does not necessarily indicate that schools have sufficient computing devices to support digital learning activities.
@@ -112,6 +114,8 @@ Compares internet access and computer availability between SMA and SMK.
 Compares the two infrastructure indicators between public and private schools.
 
 ![Infrastructure by School Ownership](assets/infrastructure-by-status.png)
+
+Provincial-level comparisons and the lowest-performing provinces are detailed in the executive summary report.
 
 ## Project Structure
 
