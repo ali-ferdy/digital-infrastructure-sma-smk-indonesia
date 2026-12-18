@@ -1,0 +1,311 @@
+
+\documentclass[11pt,a4paper]{article}
+
+% ==================================================
+% 1. PACKAGES
+% ==================================================
+\usepackage[a4paper,margin=1.55cm,top=1.55cm,bottom=1.55cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\usepackage{pgfplots}
+\usepackage{lastpage}
+\usepackage{xurl}
+\usepackage{indentfirst}
+
+\usepackage{subcaption}
+\usepackage[labelsep=period]{caption}
+\renewcommand{\figurename}{Gambar}
+\renewcommand{\tablename}{Tabel}
+
+\pgfplotsset{compat=1.18}
+
+% ==================================================
+% 2. COLOR PALETTE
+% ==================================================
+\definecolor{DarkGreen}{HTML}{1B4332}
+\definecolor{Forest}{HTML}{214F39}
+\definecolor{Green}{HTML}{427C5B}
+\definecolor{Sage}{HTML}{8FB79A}
+\definecolor{Pale}{HTML}{EDF4EF}
+\definecolor{Ink}{HTML}{26352C}
+\definecolor{Muted}{HTML}{68766D}
+\definecolor{LightGray}{HTML}{F3F5F3}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=Forest,
+    urlcolor=Green
+}
+
+% ==================================================
+% 3. DOCUMENT STYLE
+% ==================================================
+\titleformat{\section}
+{\large\bfseries\color{DarkGreen}}
+{}{0pt}{}[\vspace{2pt}\color{DarkGreen}\titlerule]
+
+\titleformat{\subsection}
+{\normalsize\bfseries\color{DarkGreen}}
+{}{0pt}{}
+
+\titlespacing*{\section}{0pt}{7pt}{4pt}
+\titlespacing*{\subsection}{0pt}{5pt}{3pt}
+
+\setlength{\parskip}{4pt}
+\setlist{nosep,leftmargin=1.3em}
+\renewcommand{\arraystretch}{1.15}
+
+% ==================================================
+% 4. CUSTOM KPI BOX
+% ==================================================
+\newcommand{\kpi}[3]{
+\begin{tcolorbox}[
+    colback=Pale,
+    colframe=Sage,
+    boxrule=0.5pt,
+    arc=2mm,
+    left=4pt,right=4pt,
+    top=5pt,bottom=5pt,
+    height=2cm,
+    valign=center
+]
+\centering
+{\small\color{Green}\bfseries #1}
+
+\vspace{6pt}
+{\Large\bfseries\color{Forest} #2}
+
+\vspace{2pt}
+{\small\color{Muted} #3}
+\end{tcolorbox}
+}
+
+% ==================================================
+% 5. CHART STYLE
+% ==================================================
+\pgfplotsset{
+    mychart/.style={
+        width=\linewidth,
+        height=5.0cm,
+        ybar,
+        bar width=9pt,
+        ymin=0,
+        ymax=110,
+        ylabel={Rate (\%)},
+        ylabel style={font=\scriptsize},
+        symbolic x coords={SMA,SMK},
+        xtick=data,
+        xticklabel style={font=\small},
+        yticklabel style={font=\scriptsize},
+        ytick={0,20,40,60,80,100},
+        grid=major,
+        major grid style={gray!20},
+        axis line style={gray!40},
+        tick style={gray!40},
+        legend style={
+            at={(0.5,-0.23)},
+            anchor=north,
+            legend columns=2,
+            font=\scriptsize,
+            draw=none
+        },
+        enlarge x limits=0.35,
+        nodes near coords,
+        nodes near coords style={
+            font=\tiny,
+            rotate=0,
+            anchor=south
+        },
+        every axis plot/.append style={
+            line width=0.5pt
+        }
+    }
+}
+
+% ==================================================
+% 6. DOCUMENT
+% ==================================================
+\begin{document}
+
+% --------------------------------------------------
+% TITLE
+% --------------------------------------------------
+\begin{tcolorbox}[
+  colback=Green,
+  colframe=Forest,
+  arc=4pt,
+  left=12pt, right=12pt, top=10pt, bottom=10pt,
+  boxrule=0pt
+]
+  {\LARGE\color{white}\begin{center}
+      \textbf{Digital Infrastructure in Indonesian Secondary Schools}
+  \end{center}
+  }
+  
+  {\color{white}
+    \noindent\begin{tabular}{@{}lp{0.8\linewidth}}
+      \textbf{Judul Proyek:} & Analisis Akses Internet dan Ketersediaan Komputer pada SMA dan SMK di Indonesia (Tahun Ajaran 2025/2026) \\
+      \textbf{Disusun oleh:} & Ferdy Aliansyah Hasyim \\
+      \textbf{Tanggal:} & 16 Desember 2026\end{tabular}
+    }
+\end{tcolorbox}
+
+% --------------------------------------------------
+% EXECUTIVE SUMMARY
+% --------------------------------------------------
+\section*{Ringkasan Eksekutif}
+
+% --------------------------------------------------
+% KPI
+% --------------------------------------------------
+\begin{center}
+\begin{minipage}{0.32\textwidth}
+\kpi{TOTAL SEKOLAH}{28.995}{SMA dan SMK}
+\end{minipage}
+\hfill
+\begin{minipage}{0.32\textwidth}
+\kpi{AKSES INTERNET}{93,06\%}{26.982 sekolah}
+\end{minipage}
+\hfill
+\begin{minipage}{0.32\textwidth}
+\kpi{KOMPUTER}{53,63\%}{15.550 sekolah}
+\end{minipage}
+\end{center}
+
+Infrastruktur digital merupakan salah satu aspek pendukung pemanfaatan teknologi dalam pembelajaran.  Pada tahun ajaran 2025/2026, sebagian besar sekolah menengah di Indonesia telah terhubung dengan internet (\textbf{93,06\%}), namun ketersediaan komputer untuk pembelajaran masih tertinggal di angka \textbf{53,63\%}. Kesenjangan terlihat dalam beberapa aspek, yaitu antarindikator, antarjenjang, antarstatus sekolah, dan antarprovinsi. Capaian terendah pada kedua indikator cenderung terkonsentrasi di wilayah Indonesia Timur.
+
+% --------------------------------------------------
+% BACKGROUND AND METHOD
+% --------------------------------------------------
+\section*{Latar Belakang dan Metodologi}
+
+Pemerataan infrastruktur digital merupakan fondasi penting bagi penyelenggaraan pembelajaran di jenjang pendidikan menengah. Namun, belum tentu tingginya konektivitas internet di tingkat sekolah diiringi oleh ketersediaan perangkat keras pembelajaran yang memadai. Proyek ini bertujuan memetakan kondisi aktual infrastruktur dasar pada Sekolah Menengah Atas (SMA) dan Sekolah Menengah Kejuruan (SMK) di seluruh Indonesia secara deskriptif, guna mengidentifikasi pola ketimpangan berdasarkan jenjang pendidikan, status sekolah, dan sebaran geografis.
+
+Analisis menggunakan data resmi publikasi Kementerian Pendidikan Dasar dan Menengah (Kemendikdasmen), yaitu \textit{Statistik SMA 2025/2026} dan \textit{Statistik SMK 2025/2026} berdasarkan data Dapodik per 30 November 2025. Cakupan data meliputi seluruh \textbf{38 provinsi} di Indonesia dengan total \textbf{28.995 sekolah}, yang dibedakan menurut jenjang (SMA dan SMK) serta status (Negeri dan Swasta).
+
+Fokus analisis dibatasi pada dua indikator utama: (1) \textbf{Akses Internet} (jumlah dan persentase sekolah dengan akses internet) dan (2) \textbf{Ketersediaan Komputer} (jumlah dan persentase sekolah dengan komputer untuk pembelajaran). Rate gabungan SMA dan SMK dihitung menggunakan rasio berdasarkan jumlah sekolah dengan formula sebagai berikut.
+
+\[
+\text{Rate} =
+\frac{\text{Jumlah sekolah dengan fasilitas}}
+{\text{Total sekolah}}\times 100\%
+\]
+
+Untuk mengukur selisih atau kesenjangan antara dua persentase, digunakan satuan \textbf{poin persentase (pp)}, yaitu selisih langsung antar-rate dengan perhitungan selisih dinyatakan sebagai:
+\[
+\text{Selisih (pp)} = \left|\text{Rate}_1 - \text{Rate}_2\right|
+\]
+
+Pengolahan data, validasi, perhitungan formula, PivotTable, dan visualisasi awal dilakukan menggunakan \textbf{Microsoft Excel 2019}, sedangkan penyusunan dokumen laporan akhir menggunakan \textbf{LaTeX}.
+
+\newpage
+\section*{Perbandingan Ketersediaan Fasilitas}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{infrastructure-by-level.png}
+        \caption{}
+        \label{fig:sub1}
+    \end{subfigure}
+    \hfill % Memberi jarak fleksibel di antara kedua gambar
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{infrastructure-by-status.png}
+        \caption{}
+        \label{fig:sub2}
+    \end{subfigure}
+    \caption{Perbandingan berdasarkan (a) jenjang dan (b) status}
+    \label{fig1}
+\end{figure}
+
+Secara keseluruhan, \textbf{SMK mencatat capaian lebih tinggi dibanding SMA} pada kedua indikator. Rate akses internet SMK mencapai 93,99\% (13.333 dari 14.185 sekolah), unggul \textbf{1,83 pp} atas SMA sebesar 92,16\% (13.649 dari 14.810 sekolah). Pada ketersediaan komputer, keunggulan SMK melebar menjadi \textbf{7,68 pp}, yakni 57,55\% (8.164 sekolah) berbanding 49,87\% pada SMA (7.386 sekolah).
+
+Berdasarkan status sekolah, \textbf{Swasta} unggul \textbf{4,79 pp} dalam akses internet, namun tertinggal sebesar \textbf{16,04 pp} dalam ketersediaan komputer. Lebih lanjut, SMA Swasta memiliki rate komputer terendah di antara seluruh segmen (39,48\%; 3.008 dari 7.619 sekolah), sedangkan SMK Negeri mencatat rate komputer tertinggi (68,74\%; 2.604 dari 3.788 sekolah).
+
+\section*{Kesenjangan Antarprovinsi}
+
+Meskipun rate internet nasional mencapai 93,06\%, perbandingan antarprovinsi menunjukkan bahwa ketersediaan infrastruktur digital masih belum merata. Kesenjangan masih sangat lebar pada kedua indikator, bahkan kesenjangan ketersediaan komputer mencapai \textbf{55,72 pp}. Lima provinsi tertinggi didominasi wilayah Jawa, Bali, dan sebagian Kalimantan, dipimpin oleh DI Yogyakarta (99,22\%). Sementara itu, wilayah timur Indonesia mendominasi lima provinsi terendah pada akses internet dan ketersediaan komputer.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Provinsi dengan rate tertinggi pada akses internet dan ketersediaan komputer}
+    \begin{tabular}{cll}
+        \toprule
+        \textbf{No.} & \textbf{Akses Internet} & \textbf{Ketersediaan Komputer} \\
+        \midrule
+        1 & DI Yogyakarta (99,22\%) & DI Yogyakarta (72,21\%) \\
+        2 & Bali (99,07\%) & Jawa Tengah (71,76\%) \\
+        3 & DKI Jakarta (98,68\%) & Bali (67,80\%) \\
+        4 & Jawa Tengah (98,42\%) & DKI Jakarta (67,36\%) \\
+        5 & Jawa Timur (97,51\%) & Kalimantan Timur (65,93\%) \\
+        $\vdots$ & $\vdots$ & $\vdots$ \\
+        34 & Nusa Tenggara Timur\textsuperscript{*} (79,90\%) & Papua Barat Daya (40,00\%) \\
+        35 & Maluku (79,67\%) & Maluku (39,00\%) \\
+        36 & Papua Tengah (76,32\%) & Sulawesi Tenggara (36,90\%) \\
+        37 & Maluku Utara (69,29\%) & Maluku Utara (29,40\%) \\
+        38 & Papua Pegunungan (50,52\%) & Papua Pegunungan (16,49\%) \\
+        \bottomrule
+        \multicolumn{3}{@{}l}{\footnotesize\textsuperscript{*}Sulawesi Utara juga mencatat rate akses internet sebesar 79,90\%.}
+    \end{tabular}
+\end{table}
+
+Selain itu, juga terdapat selisih sebesar \textbf{39,43 pp} antara cakupan akses internet (93,06\%) dan ketersediaan komputer pembelajaran (53,63\%). Angka ini menunjukkan bahwa keterhubungan jaringan melampaui kesiapan perangkat keras di tingkat sekolah, dengan selisih agregat sekitar 11.432 sekolah.
+
+\newpage
+\section*{Rekomendasi}
+
+Hasil analisis menunjukkan bahwa akses internet memiliki cakupan yang luas, meski ketersediaan perangkat belum dapat mengimbangi. Provinsi dengan rate rendah juga menjadi perhatian dalam perencanaan pengembangan infrastruktur. Oleh karena itu, dua rekomendasi yang dapat dipertimbangkan adalah:
+
+\begin{enumerate}
+    \item \textbf{Prioritaskan pemerataan perangkat komputer}\\
+    Dengan 46,37\% sekolah (13.445 sekolah) tercatat belum memiliki komputer untuk pembelajaran, pemerataan ketersediaan perangkat perlu mendapat perhatian lebih besar. Upaya ini tetap perlu berjalan berdampingan dengan pemerataan akses internet, khususnya di wilayah yang masih memiliki tingkat konektivitas rendah.
+
+    \item \textbf{Berikan perhatian pada provinsi dengan capaian terendah}\\
+    Pemetaan menunjukkan bahwa Papua Pegunungan memiliki rate akses internet dan ketersediaan komputer terendah. Hasil ini dapat menjadi titik awal untuk menentukan wilayah yang perlu mendapat perhatian lebih dalam program pemerataan infrastruktur sekolah.
+\end{enumerate}
+
+\section*{Keterbatasan Analisis}
+
+Analisis ini hanya mengukur jumlah sekolah yang memiliki akses internet dan komputer. Data tidak menjelaskan kualitas koneksi, jumlah unit komputer, kecukupan perangkat terhadap jumlah siswa, maupun intensitas penggunaan fasilitas. Di samping itu, kedua indikator disajikan secara terpisah. Karena tidak tersedia tabulasi silang, jumlah sekolah yang memiliki kedua fasilitas secara bersamaan tidak dapat ditentukan. Hasil analisis bersifat deskriptif dan tidak menjelaskan hubungan sebab-akibat.
+
+% --------------------------------------------------
+% SOURCES
+% --------------------------------------------------
+\vfill
+
+\begin{tcolorbox}[
+    colback=LightGray,
+    colframe=Green,
+    boxrule=0.5pt,
+    arc=2mm,
+    left=7pt,right=7pt,top=5pt,bottom=5pt
+]
+{\small
+\textbf{\color{Forest} Sumber Data}
+
+\begin{itemize}[leftmargin=1.2em, itemsep=4pt, topsep=4pt]
+    \item Statistik Sekolah Menengah Atas (SMA) Tahun 2025/2026, Kemendikdasmen. \\
+    \url{https://data.kemendikdasmen.go.id/publikasi/p/buku-statistik/statistik-sekolah-menengah-atas-sma-tahun-2025-2026-2026-sma-ma-sederajat}
+
+    \item Statistik Sekolah Menengah Kejuruan (SMK) Tahun 2025/2026, Kemendikdasmen. \\
+    \url{https://data.kemendikdasmen.go.id/publikasi/p/buku-statistik/statistik-sekolah-menengah-kejuruan-smk-tahun-2025-2026-2026-smk-mak-sederajat}
+\end{itemize}
+}
+\end{tcolorbox}
+
+\end{document}
