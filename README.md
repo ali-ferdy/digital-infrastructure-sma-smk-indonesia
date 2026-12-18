@@ -21,11 +21,11 @@ The analysis focuses exclusively on two indicators: **internet access** and **co
 
 The analysis covers **28,995 schools across 38 provinces**.
 
-| Key Performance Indicator     |                  Result |
-| ----------------------------- | ----------------------: |
-| Total schools                 |                  28,995 |
-| Schools with internet access  |         26,982 (93.06%) |
-| Schools with computers        |         15,550 (53.63%) |
+| Key Performance Indicator | Result |
+|:--|--:|
+| Total schools | 28,995 |
+| Schools with internet access | 26,982 (93.06%) |
+| Schools with computers | 15,550 (53.63%) |
 | Difference between indicators | 39.43 percentage points |
 
 ### Key Findings
@@ -50,9 +50,9 @@ DI Yogyakarta records the highest rates for both internet access (99.22%) and co
 
 The analysis uses data from the following official publications by Indonesia's Ministry of Primary and Secondary Education (Kemendikdasmen):
 
-| Dataset                  | Source                                                                                                                                                              |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| SMA Statistics 2025/2026 | [Official publication](https://data.kemendikdasmen.go.id/publikasi/p/buku-statistik/statistik-sekolah-menengah-atas-sma-tahun-2025-2026-2026-sma-ma-sederajat)      |
+| Dataset | Source |
+|:--|:--|
+| SMA Statistics 2025/2026 | [Official publication](https://data.kemendikdasmen.go.id/publikasi/p/buku-statistik/statistik-sekolah-menengah-atas-sma-tahun-2025-2026-2026-sma-ma-sederajat) |
 | SMK Statistics 2025/2026 | [Official publication](https://data.kemendikdasmen.go.id/publikasi/p/buku-statistik/statistik-sekolah-menengah-kejuruan-smk-tahun-2025-2026-2026-smk-mak-sederajat) |
 
 The statistics are based on verified and validated Dapodik data as of **30 November 2025**.
@@ -69,21 +69,21 @@ Two indicators are used in this analysis:
 
 Measures the proportion of schools with internet access.
 
-[
+\[
 \text{Internet Access Rate} =
 \frac{\text{Schools with Internet Access}}
-{\text{Total Schools}} \times 100%
-]
+{\text{Total Schools}} \times 100\%
+\]
 
 **2. Computer Availability Rate**
 
 Measures the proportion of schools with computers for learning.
 
-[
+\[
 \text{Computer Availability Rate} =
 \frac{\text{Schools with Computers}}
-{\text{Total Schools}} \times 100%
-]
+{\text{Total Schools}} \times 100\%
+\]
 
 For combined SMA and SMK comparisons, rates are calculated using aggregated school counts rather than taking a simple average of the two education-level percentages.
 
@@ -109,13 +109,13 @@ The analysis follows these general steps:
 
 Compares internet access and computer availability between SMA and SMK.
 
-
+![Infrastructure by Education Level](assets/infrastructure-by-level.png)
 
 ### Infrastructure by School Ownership
 
 Compares the two infrastructure indicators between public and private schools.
 
-
+![Infrastructure by School Ownership](assets/infrastructure-by-status.png)
 
 ## Project Structure
 
@@ -157,5 +157,5 @@ Differences across education levels, school ownership, and provinces highlight t
 
 ---
 
-**Project Scope:** SMA and SMK | 38 Provinces | Academic Year 2025/2026
+**Project Scope:** SMA and SMK | 38 Provinces | Academic Year 2025/2026  
 **Author:** Ferdy Aliansyah Hasyim
