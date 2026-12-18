@@ -69,21 +69,17 @@ Two indicators are used in this analysis:
 
 Measures the proportion of schools with internet access.
 
-\[
-\text{Internet Access Rate} =
-\frac{\text{Schools with Internet Access}}
-{\text{Total Schools}} \times 100\%
-\]
+```math
+\text{Internet Access Rate} = \frac{\text{Schools with Internet Access}}{\text{Total Schools}} \times 100\%
+```
 
 **2. Computer Availability Rate**
 
 Measures the proportion of schools with computers for learning.
 
-\[
-\text{Computer Availability Rate} =
-\frac{\text{Schools with Computers}}
-{\text{Total Schools}} \times 100\%
-\]
+```math
+\text{Computer Availability Rate} = \frac{\text{Schools with Computers}}{\text{Total Schools}} \times 100\%
+```
 
 For combined SMA and SMK comparisons, rates are calculated using aggregated school counts rather than taking a simple average of the two education-level percentages.
 
